@@ -45,7 +45,7 @@ Artisan → AI Listing → Global Buyer → Export Ready → DNK → Delivered
 
 - **Frontend:** React + TypeScript + Vite + Tailwind CSS + React Router
 - **Backend:** Node.js + Express + TypeScript
-- **Data:** in-memory data store seeded on boot (see [Database](#database) below)
+- **Data:** in-memory data store seeded on boot (see [Why an in-memory store](#why-an-in-memory-store-instead-of-supabasepostgres) below)
 - **AI:** LLM-backed listing generator with an automatic mock fallback
 - **Auth:** demo-only auth (seller/buyer/admin), no passwords
 
@@ -53,6 +53,7 @@ Artisan → AI Listing → Global Buyer → Export Ready → DNK → Delivered
 
 ```
 frontend/   React app (Vite dev server, proxies /api -> backend)
+  vercel.json    SPA rewrite config for Vercel static hosting
 backend/    Express API
   src/
     models/       TypeScript domain types
@@ -67,7 +68,12 @@ backend/    Express API
       lookupService.ts       - cross-entity joins (product+seller, order detail, etc.)
     routes/        Express routers per resource (auth, products, marketplace,
                     orders, sellers, admin)
-    server.ts      app entry point
+    app.ts         Express app definition (no .listen()) - shared by both
+                    the local dev server and the Vercel serverless function
+    server.ts      local dev entry point (calls app.listen())
+  api/
+    index.ts       Vercel serverless entry point (exports the same app)
+  vercel.json      routes all requests to api/index.ts
 ```
 
 The backend is built as a set of **service abstractions** so any of them
@@ -149,18 +155,87 @@ configuration or extra setup is required.
 (useful mid-demo if judges want to see the flow again from a clean state).
 Restarting the backend also reseeds automatically.
 
+## Deploying to Vercel
+
+This repo is a monorepo with two independently deployable apps, so it
+deploys to Vercel as **two separate Vercel projects** — one for
+`backend/`, one for `frontend/`. Each has its own `vercel.json`.
+
+### 1. Deploy the backend
+
+1. In the Vercel dashboard, **Add New Project** → import this repo.
+2. Set **Root Directory** to `backend`.
+3. Framework preset: "Other" (Vercel will detect `vercel.json` and use
+   `@vercel/node` to build `api/index.ts` as a serverless function).
+4. Add environment variables (Project Settings → Environment Variables):
+   - `OPENAI_API_KEY` — optional, see below.
+   - `OPENAI_MODEL` — optional, defaults to `gpt-4o-mini`.
+   - `CORS_ORIGIN` — set to your frontend's deployed URL once you have it
+     (e.g. `https://dnk-frontend.vercel.app`). You can leave it unset for
+     the first deploy and come back to set it after step 2.
+5. Deploy. Note the resulting URL, e.g. `https://dnk-backend.vercel.app`.
+6. Verify it: `https://dnk-backend.vercel.app/api/health` should return
+   `{"status":"ok", ...}`.
+
+### 2. Deploy the frontend
+
+1. **Add New Project** again → import the same repo.
+2. Set **Root Directory** to `frontend`.
+3. Framework preset: Vite (auto-detected). Build command `npm run build`,
+   output directory `dist` (Vercel fills these in automatically).
+4. Add environment variable:
+   - `VITE_API_URL` = `https://dnk-backend.vercel.app/api` (your backend
+     URL from step 1, with `/api` appended).
+5. Deploy. Note the resulting URL, e.g. `https://dnk-frontend.vercel.app`.
+6. Go back to the **backend** project's `CORS_ORIGIN` env var and set it
+   to this frontend URL, then redeploy the backend (or trigger a redeploy
+   from the dashboard) so CORS is locked down to just your frontend.
+
+Once both are deployed, open the frontend URL — demo mode buttons, the
+marketplace, and the full seller → buyer → export → DNK → tracking flow
+all work exactly as they do locally, since both talk to the same API
+contract.
+
+### Important caveat: in-memory data on serverless
+
+The backend's data store (`backend/src/data/store.ts`) is a plain
+in-memory object, reseeded on every cold start (see
+[Why an in-memory store](#why-an-in-memory-store-instead-of-supabasepostgres)
+above). On Vercel's serverless platform this has real consequences beyond
+local dev:
+
+- Each serverless function instance has its own memory. If Vercel scales
+  to multiple concurrent instances (e.g. under load, or simply because
+  requests land on different warm instances), an order placed against one
+  instance may not be visible from another.
+- Instances go cold and reseed after periods of inactivity, so data
+  created earlier can simply disappear.
+
+For a single judge/demo user clicking through the flow in one browser
+session shortly after opening the site, this is generally fine in
+practice, but it is **not** a durable multi-user deployment. If you need
+that, swap `store.ts` for real Postgres/Supabase (the service-layer
+architecture was deliberately built so only `store.ts` and the services
+that touch it need to change — routes and the frontend are unaffected).
+
 ## Environment variables
 
-Backend (`backend/.env`, optional):
+Backend (`backend/.env` locally, or Vercel Project Settings in production
+— see `backend/.env.example`):
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `PORT` | `4000` | Backend HTTP port |
+| `PORT` | `4000` | Backend HTTP port (local dev only; ignored on Vercel) |
 | `OPENAI_API_KEY` | _(none)_ | If set, the AI Listing Assistant calls the OpenAI Chat Completions API. If unset, or if the call fails for any reason, it automatically falls back to a realistic mock listing generator — the demo never breaks due to a missing/invalid key. |
 | `OPENAI_MODEL` | `gpt-4o-mini` | Model used when `OPENAI_API_KEY` is set |
+| `CORS_ORIGIN` | `*` | Origin allowed to call the API. Set to your deployed frontend's URL in production. |
 
-The frontend has no required environment variables for local development
-(the Vite dev server proxy handles API routing).
+Frontend (`frontend/.env` locally, or Vercel Project Settings in
+production — see `frontend/.env.example`):
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `VITE_API_URL` | _(unset → `/api`)_ | Base URL of the backend API. Leave unset for local dev (Vite proxies `/api` to `localhost:4000`). Required in production: set to your deployed backend URL + `/api`. |
 
 ## Demo accounts
 

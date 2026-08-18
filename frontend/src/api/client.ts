@@ -1,9 +1,16 @@
 // ============================================================================
 // Thin fetch-based API client. All backend calls go through here so the rest
 // of the app never touches raw fetch/URL details.
+//
+// BASE_URL resolution:
+// - Local dev: defaults to "/api", which Vite's dev server proxies to the
+//   backend (see vite.config.ts).
+// - Production (Vercel): set VITE_API_URL to the deployed backend's URL
+//   (e.g. https://dnk-backend.vercel.app/api). See root README for details.
 // ============================================================================
 
-const BASE_URL = "/api";
+const configuredUrl = import.meta.env.VITE_API_URL as string | undefined;
+const BASE_URL = configuredUrl ? configuredUrl.replace(/\/$/, "") : "/api";
 
 export class ApiError extends Error {
   status: number;
