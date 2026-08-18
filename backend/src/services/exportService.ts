@@ -121,7 +121,3 @@ function computeScore(breakdown: ExportReadinessBreakdown): number {
   const avg = values.reduce((sum, v) => sum + v, 0) / values.length;
   return Math.round(avg);
 }
-
-export function remainingStepsCount(readiness: ExportReadiness): number {
-  return readiness.pendingActions.filter((a) => !a.complete).length;
-}

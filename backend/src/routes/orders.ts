@@ -48,7 +48,22 @@ ordersRouter.post("/", (req, res) => {
   const product = store.products.find((p) => p.id === productId);
   if (!product) return res.status(404).json({ error: "Product not found" });
 
-  const qty = Number(quantity) || 1;
+  if (!buyerName || !buyerEmail || !buyerAddress || !destinationCountry) {
+    return res.status(400).json({
+      error: "buyerName, buyerEmail, buyerAddress and destinationCountry are required",
+    });
+  }
+
+  const parsedQty = Number(quantity);
+  if (!Number.isFinite(parsedQty) || !Number.isInteger(parsedQty) || parsedQty < 1) {
+    return res.status(400).json({ error: "quantity must be a positive whole number" });
+  }
+  if (parsedQty > product.quantity) {
+    return res.status(400).json({
+      error: `Only ${product.quantity} unit(s) of this product are available`,
+    });
+  }
+  const qty = parsedQty;
   const pricing = calculatePricing(product.price, qty, product.weight);
 
   const order: Order = {
@@ -67,6 +82,7 @@ ordersRouter.post("/", (req, res) => {
   };
 
   store.orders.push(order);
+  product.quantity -= qty;
 
   // Immediately generate the export readiness assessment for this order.
   createInitialReadiness(order);
@@ -212,3 +228,5 @@ ordersRouter.get("/:id/tracking", (req, res) => {
     events: getTrackingEvents(shipment.id),
   });
 });
+
+

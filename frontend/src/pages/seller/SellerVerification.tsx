@@ -5,33 +5,10 @@
 
 import React, { useState } from "react";
 import { DashboardLayout } from "../../components/Layout";
-import { Button, Card, SectionHeading } from "../../components/ui";
+import { Button, Card, SectionHeading, VerificationRow } from "../../components/ui";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
 import { sellerApi } from "../../api/endpoints";
-
-function CheckRow({
-  label,
-  done,
-  doneLabel,
-}: {
-  label: string;
-  done: boolean;
-  doneLabel: string;
-}) {
-  return (
-    <div className="flex items-center justify-between rounded-lg border border-slate-200 px-4 py-3.5">
-      <span className="text-sm font-medium text-ink-950">{label}</span>
-      <span
-        className={`text-sm font-medium flex items-center gap-1.5 ${
-          done ? "text-brand-700" : "text-slate-400"
-        }`}
-      >
-        {done ? "\u2713" : "\u25CB"} {done ? doneLabel : "Pending"}
-      </span>
-    </div>
-  );
-}
 
 export default function SellerVerification() {
   const { sellerProfile, refreshSellerProfile } = useAuth();
@@ -74,22 +51,22 @@ export default function SellerVerification() {
 
       <Card className="p-6 max-w-2xl">
         <div className="space-y-3">
-          <CheckRow
+          <VerificationRow
             label="Identity Verification"
             done={!!v?.identityVerified}
             doneLabel="Verified"
           />
-          <CheckRow
+          <VerificationRow
             label="Business Details"
             done={!!v?.businessDetailsVerified}
             doneLabel="Verified"
           />
-          <CheckRow
+          <VerificationRow
             label="Product Origin"
             done={!!v?.productOriginDeclared}
             doneLabel="Declared"
           />
-          <CheckRow
+          <VerificationRow
             label="Export Eligibility"
             done={!!v?.exportEligible}
             doneLabel="Ready"

@@ -144,7 +144,7 @@ export default function AdminOrderDetail() {
                 <h4 className="text-sm font-semibold text-slate-500 uppercase tracking-wide">
                   Shipment
                 </h4>
-                <Badge tone="blue">Simulation</Badge>
+                <Badge tone="blue">Simulation / Prototype</Badge>
               </div>
               <dl className="space-y-2 text-sm">
                 <div className="flex justify-between">
@@ -163,15 +163,16 @@ export default function AdminOrderDetail() {
 
               <div className="flex flex-wrap gap-2 mt-4">
                 {ADVANCE_STEPS.map((step) => {
-                  const isPast =
-                    ADVANCE_STEPS.findIndex((s) => s.status === shipment.shipmentStatus) >=
-                    ADVANCE_STEPS.findIndex((s) => s.status === step.status);
+                  // The backend only allows advancing exactly one stage at a
+                  // time (no skipping, no going backward), so only the
+                  // immediate next stage button should be clickable.
+                  const isNextStep = step.status === nextStep?.status;
                   return (
                     <Button
                       key={step.status}
                       size="sm"
-                      variant={step.status === nextStep?.status ? "primary" : "outline"}
-                      disabled={isPast || isAdvancing !== null}
+                      variant={isNextStep ? "primary" : "outline"}
+                      disabled={!isNextStep || isAdvancing !== null}
                       onClick={() => handleAdvance(step.status)}
                     >
                       {isAdvancing === step.status ? "Updating..." : step.label}
@@ -179,6 +180,11 @@ export default function AdminOrderDetail() {
                   );
                 })}
               </div>
+              {!nextStep && (
+                <p className="text-xs text-slate-400 mt-3">
+                  This shipment has completed all stages.
+                </p>
+              )}
             </div>
           )}
         </Card>

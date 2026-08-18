@@ -5,20 +5,15 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { PublicLayout } from "../../components/Layout";
-import { Card, ErrorState, LoadingState, SectionHeading } from "../../components/ui";
+import {
+  Card,
+  ErrorState,
+  LoadingState,
+  SectionHeading,
+  VerificationRow,
+} from "../../components/ui";
 import { sellerApi } from "../../api/endpoints";
 import { SellerProfile } from "../../api/types";
-
-function TrustRow({ label, done }: { label: string; done: boolean }) {
-  return (
-    <div className="flex items-center justify-between rounded-lg border border-slate-200 px-4 py-3">
-      <span className="text-sm font-medium text-ink-950">{label}</span>
-      <span className={`text-sm font-medium ${done ? "text-brand-700" : "text-slate-400"}`}>
-        {done ? "\u2713 Verified" : "\u25CB Pending"}
-      </span>
-    </div>
-  );
-}
 
 export default function SellerTrustProfile() {
   const { id } = useParams<{ id: string }>();
@@ -79,17 +74,26 @@ export default function SellerTrustProfile() {
             Trust Profile
           </h3>
           <div className="space-y-3">
-            <TrustRow label="Verified Seller" done={seller.verificationStatus === "verified"} />
-            <TrustRow label="Identity Verified" done={seller.verification.identityVerified} />
-            <TrustRow
+            <VerificationRow
+              label="Verified Seller"
+              done={seller.verificationStatus === "verified"}
+            />
+            <VerificationRow
+              label="Identity Verified"
+              done={seller.verification.identityVerified}
+            />
+            <VerificationRow
               label="Business Details Verified"
               done={seller.verification.businessDetailsVerified}
             />
-            <TrustRow
+            <VerificationRow
               label="Origin Verified"
               done={seller.verification.productOriginDeclared}
             />
-            <TrustRow label="Export Ready" done={seller.verification.exportEligible} />
+            <VerificationRow
+              label="Export Ready"
+              done={seller.verification.exportEligible}
+            />
           </div>
 
           <div className="grid grid-cols-3 gap-4 mt-6 pt-6 border-t border-slate-100 text-center">

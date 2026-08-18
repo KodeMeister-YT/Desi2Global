@@ -16,11 +16,12 @@ import {
 } from "../../components/ui";
 import { orderApi } from "../../api/endpoints";
 import { OrderDetail } from "../../api/types";
+import { DEMO_BUYER_USER_ID } from "../../api/demoAccounts";
 import { useAuth } from "../../context/AuthContext";
 
 export default function BuyerOrders() {
   const { user } = useAuth();
-  const buyerId = user?.role === "buyer" ? user.id : "user-buyer-sarah";
+  const buyerId = user?.role === "buyer" ? user.id : DEMO_BUYER_USER_ID;
   const [orders, setOrders] = useState<OrderDetail[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

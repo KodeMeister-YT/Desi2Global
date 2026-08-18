@@ -18,6 +18,7 @@ import {
 } from "../../components/ui";
 import { marketplaceApi, orderApi } from "../../api/endpoints";
 import { Product } from "../../api/types";
+import { DEMO_BUYER_EMAIL, DEMO_BUYER_NAME, DEMO_BUYER_USER_ID } from "../../api/demoAccounts";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
 
@@ -42,9 +43,9 @@ export default function Checkout() {
   const [error, setError] = useState<string | null>(null);
   const [isPlacing, setIsPlacing] = useState(false);
 
-  const [name, setName] = useState(user?.role === "buyer" ? user.name : "Sarah Williams");
+  const [name, setName] = useState(user?.role === "buyer" ? user.name : DEMO_BUYER_NAME);
   const [email, setEmail] = useState(
-    user?.role === "buyer" ? user.email : "sarah.williams@demo.dnk"
+    user?.role === "buyer" ? user.email : DEMO_BUYER_EMAIL
   );
   const [country, setCountry] = useState("United States");
   const [address, setAddress] = useState("123 Main St, Austin, TX, USA");
@@ -98,7 +99,7 @@ export default function Checkout() {
     }
     setIsPlacing(true);
     try {
-      const buyerId = user?.role === "buyer" ? user.id : "user-buyer-sarah";
+      const buyerId = user?.role === "buyer" ? user.id : DEMO_BUYER_USER_ID;
       const { order } = await orderApi.create({
         buyerId,
         productId: product.id,

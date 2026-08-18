@@ -90,28 +90,78 @@ export function Badge({
   );
 }
 
+// Single source of truth for status -> color mapping across order statuses,
+// shipment statuses, customs statuses, readiness statuses and verification
+// statuses. Keeping this in one map avoids different pages inventing their
+// own ad hoc color logic for the same underlying concept.
+const STATUS_TONE_MAP: Record<string, BadgeTone> = {
+  // Order status
+  placed: "blue",
+  preparing_export: "amber",
+  export_ready: "green",
+  documents_generated: "green",
+  dnk_created: "blue",
+  in_transit: "blue",
+  delivered: "green",
+  // Shipment status
+  submitted: "blue",
+  parcel_accepted: "blue",
+  customs_processing: "amber",
+  international_transit: "blue",
+  // Customs status
+  cleared: "green",
+  processing: "amber",
+  // Readiness status
+  not_ready: "red",
+  in_progress: "amber",
+  ready_for_dnk_submission: "green",
+  // Verification status
+  verified: "green",
+  unverified: "red",
+  pending: "amber",
+};
+
+export function statusTone(status: string): BadgeTone {
+  return STATUS_TONE_MAP[status] ?? "slate";
+}
+
 export function StatusPill({ status }: { status: string }) {
   const normalized = status.replace(/_/g, " ");
-  const toneMap: Record<string, BadgeTone> = {
-    placed: "blue",
-    preparing_export: "amber",
-    export_ready: "green",
-    documents_generated: "green",
-    dnk_created: "blue",
-    in_transit: "blue",
-    delivered: "green",
-    not_ready: "red",
-    in_progress: "amber",
-    ready_for_dnk_submission: "green",
-    verified: "green",
-    pending: "amber",
-    unverified: "red",
-  };
-  const tone = toneMap[status] ?? "slate";
   return (
-    <Badge tone={tone} className="capitalize">
+    <Badge tone={statusTone(status)} className="capitalize">
       {normalized}
     </Badge>
+  );
+}
+
+// ============================================================================
+// VerificationChecklist
+//
+// Shared "done / pending" checklist row used everywhere the app shows a
+// seller's trust/verification state (Seller Verification page, product
+// detail's Seller Trust panel, standalone Seller Trust Profile page), so
+// all three use one consistent visual language instead of three different
+// ad hoc treatments.
+// ============================================================================
+
+export function VerificationRow({
+  label,
+  done,
+  doneLabel = "Verified",
+  pendingLabel = "Pending",
+}: {
+  label: string;
+  done: boolean;
+  doneLabel?: string;
+  pendingLabel?: string;
+}) {
+  return (
+    <div className="flex items-center justify-between rounded-lg border border-slate-200 px-4 py-3">
+      <span className="text-sm font-medium text-ink-950">{label}</span>
+      <Badge tone={done ? "green" : "slate"}>
+        {done ? `\u2713 ${doneLabel}` : `\u25CB ${pendingLabel}`}
+      </Badge>
+    </div>
   );
 }
 

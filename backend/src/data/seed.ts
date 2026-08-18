@@ -11,6 +11,7 @@ import {
   SellerProfile,
   User,
 } from "../models/types";
+import { resetCounters } from "../utils/ids";
 
 export const DEMO_SELLER_USER_ID = "user-seller-meena";
 export const DEMO_BUYER_USER_ID = "user-buyer-sarah";
@@ -18,6 +19,10 @@ export const DEMO_ADMIN_USER_ID = "user-admin-dnk";
 
 export function seedDatabase() {
   store.reset();
+  // Reset demo ID counters too, so a mid-demo reset restarts order/shipment
+  // IDs at -001 instead of continuing from wherever the previous session
+  // left off.
+  resetCounters();
 
   // ---------------------------------------------------------------------
   // Users

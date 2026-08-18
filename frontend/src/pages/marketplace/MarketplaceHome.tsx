@@ -127,6 +127,11 @@ export default function MarketplaceHome() {
                     <h3 className="font-medium text-ink-950 text-sm mt-1 line-clamp-2">
                       {product.aiListing?.title ?? product.name}
                     </h3>
+                    {product.seller && (
+                      <p className="text-xs text-slate-500 mt-1">
+                        by {product.seller.businessName}
+                      </p>
+                    )}
                     <p className="text-sm font-semibold text-ink-950 mt-2">
                       {formatINR(product.price)}
                     </p>
@@ -135,10 +140,12 @@ export default function MarketplaceHome() {
                         <Badge tone="green">Verified Seller</Badge>
                       )}
                       <Badge tone="blue">DNK Enabled</Badge>
+                      <Badge tone="slate">Tracking Available</Badge>
                     </div>
-                    <p className="text-xs text-slate-400 mt-auto pt-3">
-                      Ships from {product.origin}
-                    </p>
+                    <div className="mt-auto pt-3 border-t border-slate-100 text-xs text-slate-400 space-y-0.5">
+                      <p>Ships from {product.origin}</p>
+                      <p>Estimated delivery: 10-18 days internationally</p>
+                    </div>
                   </div>
                 </Card>
               </Link>

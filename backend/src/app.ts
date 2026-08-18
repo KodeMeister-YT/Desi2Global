@@ -15,6 +15,7 @@ import { marketplaceRouter } from "./routes/marketplace";
 import { ordersRouter } from "./routes/orders";
 import { sellersRouter } from "./routes/sellers";
 import { adminRouter } from "./routes/admin";
+import { shipmentsRouter } from "./routes/shipments";
 
 export const app = express();
 
@@ -48,7 +49,17 @@ app.use("/api/marketplace", marketplaceRouter);
 app.use("/api/orders", ordersRouter);
 app.use("/api/sellers", sellersRouter);
 app.use("/api/admin", adminRouter);
+app.use("/api/shipments", shipmentsRouter);
 
 app.use((_req, res) => {
   res.status(404).json({ error: "Not found" });
+});
+
+// Centralized error handler. Any synchronous throw or next(err) call from a
+// route handler that wasn't already caught locally ends up here instead of
+// leaking Express's default HTML/stack-trace error page.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+  console.error("[unhandled error]", err);
+  res.status(500).json({ error: "Internal server error" });
 });

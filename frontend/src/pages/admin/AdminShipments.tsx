@@ -12,6 +12,7 @@ import {
   LoadingState,
   SectionHeading,
   StatusPill,
+  statusTone,
 } from "../../components/ui";
 import { adminApi } from "../../api/endpoints";
 import { DNKShipment, Order } from "../../api/types";
@@ -98,7 +99,7 @@ export default function AdminShipments() {
                   <td className="px-4 py-3 text-slate-500">{sellerName}</td>
                   <td className="px-4 py-3 text-slate-500">{shipment.dnkLocation}</td>
                   <td className="px-4 py-3">
-                    <Badge tone={shipment.customsStatus === "cleared" ? "green" : "amber"} className="capitalize">
+                    <Badge tone={statusTone(shipment.customsStatus)} className="capitalize">
                       {shipment.customsStatus}
                     </Badge>
                   </td>

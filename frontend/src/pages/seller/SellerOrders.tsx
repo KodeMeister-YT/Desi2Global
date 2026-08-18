@@ -3,7 +3,7 @@
 // ============================================================================
 
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { DashboardLayout } from "../../components/Layout";
 import {
   EmptyState,
@@ -19,6 +19,7 @@ import { OrderDetail } from "../../api/types";
 
 export default function SellerOrders() {
   const { sellerProfile } = useAuth();
+  const navigate = useNavigate();
   const [orders, setOrders] = useState<OrderDetail[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -78,12 +79,13 @@ export default function SellerOrders() {
                 <tr
                   key={order.id}
                   className="border-b border-slate-100 last:border-0 hover:bg-slate-50 cursor-pointer"
-                  onClick={() => (window.location.href = `/seller/orders/${order.id}`)}
+                  onClick={() => navigate(`/seller/orders/${order.id}`)}
                 >
                   <td className="px-4 py-3">
                     <Link
                       to={`/seller/orders/${order.id}`}
                       className="font-medium text-brand-700 hover:text-brand-800"
+                      onClick={(e) => e.stopPropagation()}
                     >
                       {order.id}
                     </Link>

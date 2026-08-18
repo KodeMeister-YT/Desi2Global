@@ -21,19 +21,34 @@ const flowSteps = [
 
 const valueProps = [
   {
+    title: "International Marketplace",
+    description:
+      "A dedicated storefront for Indian artisan goods, built for overseas buyers rather than a generic domestic marketplace.",
+  },
+  {
     title: "AI-Assisted Selling",
     description:
-      "Create international-ready listings without technical expertise.",
+      "Create international-ready listings without technical or export expertise.",
   },
   {
-    title: "Trusted Sellers",
+    title: "Seller Trust Layer",
     description:
-      "Verification, product origin and shipment visibility build buyer confidence.",
+      "Verification, product origin and shipment history build buyer confidence before they ever click buy.",
   },
   {
-    title: "Export Assistance",
+    title: "Export Readiness Engine",
     description:
-      "Turn every international order into a guided export workflow.",
+      "Every order is scored across 5 categories with plain-language steps to close, not a wall of customs jargon.",
+  },
+  {
+    title: "DNK Integration Architecture",
+    description:
+      "A clean handoff layer to the DNK export network, ready to plug into real government systems later.",
+  },
+  {
+    title: "Transparent Economics",
+    description:
+      "Product price, shipping and a low flat platform fee are shown to both buyer and seller - no hidden commissions.",
   },
 ];
 
@@ -106,7 +121,18 @@ export default function LandingPage() {
       </section>
 
       <section className="max-w-6xl mx-auto px-6 py-14 border-t border-slate-200">
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="max-w-2xl mb-10">
+          <h2 className="text-xl font-semibold text-ink-950">
+            What makes this different from a marketplace + tracking page
+          </h2>
+          <p className="mt-2 text-sm text-slate-600">
+            We are not replacing DNK. We're building the digital bridge that
+            helps India's smallest sellers reach international buyers and
+            become export-ready, then connects those orders into the DNK
+            ecosystem.
+          </p>
+        </div>
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
           {valueProps.map((vp) => (
             <Card key={vp.title} className="p-6">
               <h3 className="font-semibold text-ink-950">{vp.title}</h3>

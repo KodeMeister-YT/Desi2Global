@@ -88,6 +88,21 @@ export function advanceShipmentStatus(
     throw new Error(`Unknown shipment status: ${targetStatus}`);
   }
 
+  const currentIndex = STAGE_ORDER.findIndex(
+    (s) => s.status === shipment.shipmentStatus
+  );
+  const targetIndex = STAGE_ORDER.findIndex((s) => s.status === targetStatus);
+  if (targetIndex <= currentIndex) {
+    throw new Error(
+      `Cannot move shipment status backward or repeat a stage: already at "${shipment.shipmentStatus}", requested "${targetStatus}"`
+    );
+  }
+  if (targetIndex > currentIndex + 1) {
+    throw new Error(
+      `Cannot skip shipment stages: current stage is "${shipment.shipmentStatus}", next allowed stage is "${STAGE_ORDER[currentIndex + 1].status}"`
+    );
+  }
+
   shipment.shipmentStatus = targetStatus;
   if (targetStatus === "customs_processing") {
     shipment.customsStatus = "processing";

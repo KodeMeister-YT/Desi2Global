@@ -175,11 +175,34 @@ export function DashboardLayout({
         </div>
       </aside>
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-16 border-b border-slate-200 bg-white flex items-center justify-between px-6 lg:hidden">
-          <Logo />
-          <Link to="/marketplace" className="text-sm text-slate-500">
-            Marketplace
-          </Link>
+        <header className="border-b border-slate-200 bg-white lg:hidden">
+          <div className="h-16 flex items-center justify-between px-4 sm:px-6">
+            <Logo />
+            <Link to="/marketplace" className="text-sm text-slate-500">
+              Marketplace
+            </Link>
+          </div>
+          {/* Mobile nav: the sidebar above is hidden below the lg breakpoint,
+              so seller/admin section links need a mobile-friendly equivalent
+              rather than disappearing entirely. */}
+          <nav className="flex items-center gap-1 px-4 sm:px-6 pb-2 overflow-x-auto">
+            {items.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === "/admin"}
+                className={({ isActive }) =>
+                  `whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium ${
+                    isActive
+                      ? "bg-brand-50 text-brand-700"
+                      : "text-slate-600 hover:bg-slate-50 hover:text-ink-950"
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
         </header>
         <main className="flex-1 px-4 sm:px-6 lg:px-10 py-8 max-w-6xl w-full mx-auto">
           {children}

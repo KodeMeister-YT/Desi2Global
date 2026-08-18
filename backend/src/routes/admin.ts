@@ -85,20 +85,29 @@ adminRouter.post("/shipments/:id/advance", (req, res) => {
     return res.status(400).json({ error: "Invalid status" });
   }
 
-  const event = advanceShipmentStatus(shipment, status, location);
+  let event;
+  try {
+    event = advanceShipmentStatus(shipment, status, location);
+  } catch (err) {
+    return res.status(400).json({ error: (err as Error).message });
+  }
 
-  // Reflect delivery on the order + bump seller's successful shipment count.
-  if (status === "delivered") {
-    const order = store.orders.find((o) => o.id === shipment.orderId);
-    if (order) {
+  // Keep order.status in sync with every shipment stage, not just the
+  // final ones - otherwise the order list/detail views show stale status
+  // while the shipment has already moved on.
+  const order = store.orders.find((o) => o.id === shipment.orderId);
+  if (order) {
+    if (status === "delivered") {
       order.status = "delivered";
       const seller = store.sellerProfiles.find((s) => s.id === order.sellerId);
       if (seller) seller.successfulShipments += 1;
-    }
-  } else {
-    const order = store.orders.find((o) => o.id === shipment.orderId);
-    if (order && status === "international_transit") {
+    } else if (status === "international_transit") {
       order.status = "in_transit";
+    } else {
+      // parcel_accepted / customs_processing: the order is actively moving
+      // through the DNK pipeline but hasn't reached international transit
+      // or delivery yet.
+      order.status = "dnk_created";
     }
   }
 

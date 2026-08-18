@@ -136,8 +136,8 @@ export default function SellerOrderDetail() {
           </div>
           <p className="text-xs text-slate-400 mt-2">
             {isFullyReady
-              ? "Ready for DNK submission"
-              : `${readiness?.pendingActions.filter((a) => !a.complete).length ?? 0} steps remaining`}
+              ? "100% export ready"
+              : `${readiness?.pendingActions.filter((a) => !a.complete).length ?? 0} step(s) remaining before this order can be exported`}
           </p>
           <Link to={`/seller/orders/${order.id}/export-readiness`}>
             <Button variant="outline" className="w-full mt-4">
@@ -192,16 +192,17 @@ export default function SellerOrderDetail() {
           <p className="text-sm text-slate-500 mt-2">
             Follow this shipment&apos;s journey to the buyer.
           </p>
-          <Link to={shipment ? `/seller/shipments/${shipment.id}` : "#"}>
-            <Button
-              size="sm"
-              variant="outline"
-              className="mt-3 w-full"
-              disabled={!shipment}
-            >
+          {shipment ? (
+            <Link to={`/seller/shipments/${shipment.id}`}>
+              <Button size="sm" variant="outline" className="mt-3 w-full">
+                View Tracking
+              </Button>
+            </Link>
+          ) : (
+            <Button size="sm" variant="outline" className="mt-3 w-full" disabled>
               View Tracking
             </Button>
-          </Link>
+          )}
         </Card>
       </div>
     </DashboardLayout>

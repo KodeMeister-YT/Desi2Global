@@ -78,16 +78,22 @@ export default function BuyerOrderTracking() {
 
   const { order, product, documents, shipment } = detail;
 
+  const SHIPMENT_STAGE_ORDER = [
+    "submitted",
+    "parcel_accepted",
+    "customs_processing",
+    "international_transit",
+    "delivered",
+  ];
+
   const shipmentPastStage = (stage: string) => {
     if (!shipment) return false;
-    const order_ = [
-      "submitted",
-      "parcel_accepted",
-      "customs_processing",
-      "international_transit",
-      "delivered",
-    ];
-    return order_.indexOf(shipment.shipmentStatus) >= order_.indexOf(stage);
+    const currentIdx = SHIPMENT_STAGE_ORDER.indexOf(shipment.shipmentStatus);
+    const stageIdx = SHIPMENT_STAGE_ORDER.indexOf(stage);
+    // Guard against an unrecognized status value (shouldn't happen given
+    // the closed ShipmentStatus union, but avoids a false "-1 >= -1" match).
+    if (currentIdx === -1 || stageIdx === -1) return false;
+    return currentIdx >= stageIdx;
   };
 
   // Build buyer-friendly step completion flags based on the actual order

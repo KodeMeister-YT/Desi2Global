@@ -7,17 +7,13 @@ import { useParams } from "react-router-dom";
 import { DashboardLayout } from "../../components/Layout";
 import { Badge, Card, ErrorState, LoadingState, SectionHeading } from "../../components/ui";
 import { Timeline } from "../../components/Timeline";
-import { adminApi, orderApi } from "../../api/endpoints";
+import { shipmentApi } from "../../api/endpoints";
 import { DNKShipment, TimelineStage } from "../../api/types";
 
-// Note: this page is reached via /seller/shipments/:id, but the tracking
-// data is fetched via the order - so we resolve by treating :id as the
-// shipment id and searching admin-visible orders is unnecessary here since
-// we already navigate here with the order's shipment. We fetch by trying
-// the order endpoint using the shipment's associated order, which the
-// backend exposes at /orders/:orderId/tracking. Since routes only give us
-// the shipment id, we look it up through the admin shipments list to find
-// the matching orderId, keeping this page independent of navigation state.
+// Reached via /seller/shipments/:id. Fetches directly from the
+// shipment-scoped tracking endpoint (GET /api/shipments/:id/tracking)
+// rather than the admin-only shipments listing, so this page only ever
+// sees the one shipment it's asking about.
 
 export default function ShipmentTrackingPage() {
   const { id } = useParams<{ id: string }>();
@@ -31,12 +27,7 @@ export default function ShipmentTrackingPage() {
     setIsLoading(true);
     setError(null);
     try {
-      const { shipments } = await adminApi.listShipments();
-      const match = shipments.find((s) => s.shipment.id === id);
-      if (!match || !match.order) {
-        throw new Error("Shipment not found");
-      }
-      const tracking = await orderApi.getTracking(match.order.id);
+      const tracking = await shipmentApi.getTracking(id);
       setShipment(tracking.shipment);
       setTimeline(tracking.timeline);
     } catch (err: any) {

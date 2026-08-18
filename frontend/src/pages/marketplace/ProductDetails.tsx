@@ -11,6 +11,7 @@ import {
   Button,
   ErrorState,
   LoadingState,
+  VerificationRow,
   formatINR,
 } from "../../components/ui";
 import { marketplaceApi } from "../../api/endpoints";
@@ -130,23 +131,26 @@ export default function ProductDetails() {
                     View full profile &rarr;
                   </Link>
                 </div>
-                <ul className="text-sm space-y-1.5 text-ink-950">
-                  <li>
-                    {seller.verification.identityVerified ? "\u2713" : "\u25CB"} Identity
-                    Verified
-                  </li>
-                  <li>
-                    {seller.verification.businessDetailsVerified ? "\u2713" : "\u25CB"}{" "}
-                    Business Details Verified
-                  </li>
-                  <li>
-                    {seller.verification.productOriginDeclared ? "\u2713" : "\u25CB"}{" "}
-                    Product Origin Declared
-                  </li>
-                  <li>
-                    {seller.verification.exportEligible ? "\u2713" : "\u25CB"} Export Ready
-                  </li>
-                </ul>
+                <div className="space-y-1.5">
+                  <VerificationRow
+                    label="Identity Verified"
+                    done={seller.verification.identityVerified}
+                  />
+                  <VerificationRow
+                    label="Business Details Verified"
+                    done={seller.verification.businessDetailsVerified}
+                  />
+                  <VerificationRow
+                    label="Product Origin Declared"
+                    done={seller.verification.productOriginDeclared}
+                    doneLabel="Declared"
+                  />
+                  <VerificationRow
+                    label="Export Ready"
+                    done={seller.verification.exportEligible}
+                    doneLabel="Ready"
+                  />
+                </div>
                 <div className="flex items-center gap-4 text-xs text-slate-500 mt-3 pt-3 border-t border-brand-100">
                   <span>Seller Since: {seller.sellerSince}</span>
                   <span>

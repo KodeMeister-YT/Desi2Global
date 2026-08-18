@@ -10,6 +10,7 @@ import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { DashboardLayout } from "../../components/Layout";
 import {
+  Badge,
   Button,
   Card,
   ErrorState,
@@ -101,16 +102,21 @@ export default function ExportReadinessPage() {
         subtitle={`Order ${id}`}
       />
 
-      <Card className="p-6">
-        <div className="flex items-end justify-between">
+      <Card className={`p-6 ${isReady ? "border-brand-300" : ""}`}>
+        <div className="flex items-end justify-between flex-wrap gap-3">
           <div>
             <p className="text-4xl font-semibold text-ink-950">{readiness.score}%</p>
             <p className="text-sm text-slate-500 mt-1">
               {isReady
-                ? "Status: READY FOR DNK SUBMISSION"
+                ? "All requirements complete. This order can now be exported."
                 : `${remaining.length} step${remaining.length === 1 ? "" : "s"} remaining before this order can be exported.`}
             </p>
           </div>
+          {isReady && (
+            <Badge tone="green" className="text-sm px-3 py-1.5">
+              {"\u2713"} 100% EXPORT READY
+            </Badge>
+          )}
         </div>
         <div className="mt-4">
           <ProgressBar value={readiness.score} />
@@ -125,13 +131,9 @@ export default function ExportReadinessPage() {
                 className="flex items-center justify-between rounded-lg border border-slate-200 px-4 py-3"
               >
                 <span className="text-sm font-medium text-ink-950">{cat.label}</span>
-                <span
-                  className={`text-sm font-medium ${
-                    cat.complete ? "text-brand-700" : "text-amber-600"
-                  }`}
-                >
+                <Badge tone={cat.complete ? "green" : "amber"}>
                   {cat.score}% {cat.complete ? "\u2713" : "\u26A0"}
-                </span>
+                </Badge>
               </div>
             );
           })}
@@ -144,7 +146,8 @@ export default function ExportReadinessPage() {
         </h3>
         {remaining.length === 0 ? (
           <p className="text-sm text-brand-700 font-medium">
-            Nothing left to complete. This order is ready for DNK submission.
+            {"\u2713"} Nothing left to complete. This order is ready to move to
+            export documentation.
           </p>
         ) : (
           <div className="space-y-3">

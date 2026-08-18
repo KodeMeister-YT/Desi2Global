@@ -167,6 +167,17 @@ export const adminApi = {
     ),
 };
 
+// ---------------------------------------------------------------------------
+// Shipments (read-only, scoped to a single shipment - used by the seller's
+// shipment tracking page which only has a shipment ID, not an order ID)
+// ---------------------------------------------------------------------------
+export const shipmentApi = {
+  getTracking: (shipmentId: string) =>
+    api.get<{ shipment: DNKShipment; timeline: TimelineStage[]; events: TrackingEvent[] }>(
+      `/shipments/${shipmentId}/tracking`
+    ),
+};
+
 export const systemApi = {
   resetDemo: () => api.post<{ status: string }>("/reset-demo"),
 };

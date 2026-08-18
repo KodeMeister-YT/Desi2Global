@@ -13,6 +13,7 @@ import {
   Badge,
   Button,
   Card,
+  EmptyState,
   ErrorState,
   LoadingState,
   SectionHeading,
@@ -46,7 +47,10 @@ export default function DnkSelectionPage() {
       setCentres(centres);
       setDocuments(documents);
       setShipment(detail.shipment ?? null);
-      if (centres.length > 0) setSelectedCentre(centres[0].id);
+      // Only default the selection the first time centres load - don't
+      // clobber a selection the seller already made if load() re-runs
+      // (e.g. after an error retry).
+      setSelectedCentre((prev) => prev ?? (centres.length > 0 ? centres[0].id : null));
     } catch (err: any) {
       setError(err?.message ?? "Failed to load DNK centres");
     } finally {
@@ -120,7 +124,21 @@ export default function DnkSelectionPage() {
         </Card>
       )}
 
-      {!shipment ? (
+      {!shipment && centres.length === 0 && (
+        <Card>
+          <EmptyState
+            title="No DNK export centres available"
+            description="No export centres are configured right now. Please try again later."
+            action={
+              <Button variant="outline" onClick={load}>
+                Retry
+              </Button>
+            }
+          />
+        </Card>
+      )}
+
+      {!shipment && centres.length > 0 ? (
         <Card className="p-6">
           <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-4">
             Select Export Centre
@@ -159,7 +177,9 @@ export default function DnkSelectionPage() {
             {isCreating ? "Creating..." : "Create DNK Shipment"}
           </Button>
         </Card>
-      ) : (
+      ) : null}
+
+      {shipment && (
         <Card className="p-6">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wide">
