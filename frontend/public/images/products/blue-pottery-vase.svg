@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" fill="#eef4f6"/>
+  <path d="M160 100 Q200 80 240 100 L250 260 Q200 300 150 260 Z" fill="#1c5c8a"/>
+  <ellipse cx="200" cy="100" rx="40" ry="14" fill="#0f3f61"/>
+  <g fill="#eef4f6">
+    <circle cx="185" cy="160" r="6"/>
+    <circle cx="215" cy="160" r="6"/>
+    <circle cx="200" cy="180" r="6"/>
+    <circle cx="185" cy="200" r="6"/>
+    <circle cx="215" cy="200" r="6"/>
+  </g>
+  <text x="200" y="380" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#8a7458">Jaipur Blue Pottery Vase (demo image)</text>
+</svg>

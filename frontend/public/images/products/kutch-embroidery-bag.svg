@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" fill="#f4ede1"/>
+  <rect x="60" y="120" width="280" height="220" rx="18" fill="#b5501f"/>
+  <rect x="60" y="120" width="280" height="220" rx="18" fill="none" stroke="#7a3312" stroke-width="4"/>
+  <path d="M100 120 L100 90 Q200 40 300 90 L300 120" fill="none" stroke="#7a3312" stroke-width="10"/>
+  <g fill="#e8a33d">
+    <circle cx="120" cy="170" r="8"/>
+    <circle cx="160" cy="170" r="8"/>
+    <circle cx="200" cy="170" r="8"/>
+    <circle cx="240" cy="170" r="8"/>
+    <circle cx="280" cy="170" r="8"/>
+  </g>
+  <g fill="#2f7d5e">
+    <circle cx="140" cy="210" r="7"/>
+    <circle cx="180" cy="210" r="7"/>
+    <circle cx="220" cy="210" r="7"/>
+    <circle cx="260" cy="210" r="7"/>
+  </g>
+  <g fill="#c23b5a">
+    <circle cx="120" cy="250" r="8"/>
+    <circle cx="160" cy="250" r="8"/>
+    <circle cx="200" cy="250" r="8"/>
+    <circle cx="240" cy="250" r="8"/>
+    <circle cx="280" cy="250" r="8"/>
+  </g>
+  <text x="200" y="380" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#8a7458">Handmade Kutch Embroidery Bag (demo image)</text>
+</svg>
