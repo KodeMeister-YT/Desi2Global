@@ -23,6 +23,10 @@ export interface SellerProfile {
   businessName: string;
   location: string; // e.g. "Kutch, Gujarat, India"
   bio?: string;
+  // Short label for the seller's primary craft/specialty, e.g. "Traditional
+  // Kutch Embroidery". Shown on the Seller Trust Profile under Product
+  // Origin so buyers see the craft, not just a verification badge.
+  craftFocus?: string;
   verificationStatus: VerificationStatus;
   trustStatus: "not_ready" | "export_ready";
   successfulShipments: number;
@@ -53,6 +57,14 @@ export interface AIListingContent {
   keywords: string[];
   suggestedCategory: string;
   highlights: string[];
+  // Short "craft story" paragraph emphasizing artisan identity, regional
+  // craft and authenticity - shown on product details as a differentiator
+  // from a generic e-commerce listing.
+  craftStory: string;
+  // Material/technique summary (e.g. "Cotton base fabric with hand
+  // embroidery thread and mirror work"). Optional because older/mock
+  // listings generated before this field existed may not have it.
+  material?: string;
   generatedAt: string;
   source: "llm" | "mock";
 }
@@ -63,6 +75,10 @@ export interface Product {
   name: string;
   category: string;
   description: string;
+  // Material the product is made from, as declared by the seller (e.g.
+  // "Cotton, mirror work, thread embroidery"). Feeds into the AI listing's
+  // craft story/material fields.
+  material?: string;
   aiListing?: AIListingContent;
   price: number; // INR
   weight: number; // kg
@@ -120,6 +136,11 @@ export interface ExportReadinessAction {
   id: string;
   label: string;
   description: string;
+  // Plain-language reason this step matters, shown alongside the action so
+  // a first-time exporter understands *why* it's required, not just that
+  // it's required. Kept separate from `description` (which says what to
+  // do) so the UI can show both without one giant paragraph.
+  whyItMatters: string;
   category: keyof Pick<
     ExportReadinessBreakdown,
     "documentation" | "destinationRequirements" | "shippingInfo"

@@ -6,17 +6,37 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { PublicLayout } from "../components/Layout";
 import { Button, Card } from "../components/ui";
+import { ExportJourney, SHORT_JOURNEY } from "../components/ExportJourney";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { UserRole } from "../api/types";
 
-const flowSteps = [
-  "Artisan",
-  "AI Listing",
-  "Global Buyer",
-  "Export Ready",
-  "DNK",
-  "Delivered",
+const impactMetrics = [
+  {
+    area: "Seller Onboarding",
+    traditional: "Hours / days of paperwork",
+    target: "Under 15 minutes to a published listing",
+  },
+  {
+    area: "Product Listing",
+    traditional: "Manual, seller writes everything alone",
+    target: "AI-assisted, seller stays in control",
+  },
+  {
+    area: "Export Readiness",
+    traditional: "Confusing, scattered requirements",
+    target: "One guided dashboard with plain-language steps",
+  },
+  {
+    area: "Buyer Trust",
+    traditional: "Unknown seller, no verification",
+    target: "Structured, verified seller profile",
+  },
+  {
+    area: "Export Visibility",
+    traditional: "Fragmented across systems",
+    target: "One order timeline, start to delivered",
+  },
 ];
 
 const valueProps = [
@@ -28,22 +48,22 @@ const valueProps = [
   {
     title: "AI-Assisted Selling",
     description:
-      "Create international-ready listings without technical or export expertise.",
+      "Turn basic product information into an international-ready listing.",
   },
   {
-    title: "Seller Trust Layer",
+    title: "Trusted Sellers",
     description:
-      "Verification, product origin and shipment history build buyer confidence before they ever click buy.",
+      "Verification, origin and shipment credibility help international buyers purchase with confidence.",
   },
   {
-    title: "Export Readiness Engine",
+    title: "Export Readiness",
     description:
-      "Every order is scored across 5 categories with plain-language steps to close, not a wall of customs jargon.",
+      "Turn an international order into a guided export workflow.",
   },
   {
-    title: "DNK Integration Architecture",
+    title: "DNK-Enabled",
     description:
-      "A clean handoff layer to the DNK export network, ready to plug into real government systems later.",
+      "Connect the digital marketplace to India's existing postal export backbone.",
   },
   {
     title: "Transparent Economics",
@@ -81,14 +101,14 @@ export default function LandingPage() {
             Prototype for SIH1413 &middot; Dak Ghar Niryat Kendra
           </span>
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-ink-950 leading-[1.1]">
-            From Local Craft
+            From Local Artisan
             <br />
-            to Global Customers.
+            to Global Customer.
           </h1>
           <p className="mt-6 text-lg text-slate-600 max-w-2xl">
-            An assisted digital export marketplace connecting India&apos;s
-            artisans and MSMEs with international buyers through the trusted
-            DNK ecosystem.
+            An assisted digital export marketplace helping India&apos;s
+            smallest sellers reach international buyers and connect their
+            orders to the trusted DNK export ecosystem.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button size="lg" onClick={() => navigate("/seller/login")}>
@@ -104,32 +124,19 @@ export default function LandingPage() {
           </div>
         </div>
 
-        <div className="mt-16 overflow-x-auto">
-          <div className="flex items-center gap-3 min-w-max py-2">
-            {flowSteps.map((step, idx) => (
-              <React.Fragment key={step}>
-                <div className="px-4 py-2.5 rounded-lg bg-white border border-slate-200 text-sm font-medium text-ink-950 shadow-card whitespace-nowrap">
-                  {step}
-                </div>
-                {idx < flowSteps.length - 1 && (
-                  <span className="text-slate-300">&rarr;</span>
-                )}
-              </React.Fragment>
-            ))}
-          </div>
+        <div className="mt-16">
+          <ExportJourney stages={SHORT_JOURNEY} />
         </div>
       </section>
 
       <section className="max-w-6xl mx-auto px-6 py-14 border-t border-slate-200">
         <div className="max-w-2xl mb-10">
-          <h2 className="text-xl font-semibold text-ink-950">
-            What makes this different from a marketplace + tracking page
-          </h2>
+          <h2 className="text-xl font-semibold text-ink-950">Why DESI2GLOBAL?</h2>
           <p className="mt-2 text-sm text-slate-600">
-            We are not replacing DNK. We're building the digital bridge that
-            helps India's smallest sellers reach international buyers and
-            become export-ready, then connects those orders into the DNK
-            ecosystem.
+            We are not replacing DNK. DESI2GLOBAL is the digital marketplace
+            and export-assistance layer around DNK &mdash; helping India&apos;s
+            smallest sellers reach international buyers, become export-ready,
+            and connect those orders to the DNK ecosystem.
           </p>
         </div>
         <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
@@ -139,6 +146,38 @@ export default function LandingPage() {
               <p className="mt-2 text-sm text-slate-600">{vp.description}</p>
             </Card>
           ))}
+        </div>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-6 py-14 border-t border-slate-200">
+        <div className="max-w-2xl mb-8">
+          <h2 className="text-xl font-semibold text-ink-950">
+            What we&apos;re designing toward
+          </h2>
+          <p className="text-xs text-slate-400 mt-2">
+            Prototype targets / design goals &mdash; not measured real-world
+            results.
+          </p>
+        </div>
+        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-slate-200 text-left text-slate-500">
+                <th className="px-4 py-3 font-medium">Area</th>
+                <th className="px-4 py-3 font-medium">Traditional approach</th>
+                <th className="px-4 py-3 font-medium">DESI2GLOBAL target</th>
+              </tr>
+            </thead>
+            <tbody>
+              {impactMetrics.map((m) => (
+                <tr key={m.area} className="border-b border-slate-100 last:border-0">
+                  <td className="px-4 py-3 font-medium text-ink-950">{m.area}</td>
+                  <td className="px-4 py-3 text-slate-500">{m.traditional}</td>
+                  <td className="px-4 py-3 text-brand-700 font-medium">{m.target}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 

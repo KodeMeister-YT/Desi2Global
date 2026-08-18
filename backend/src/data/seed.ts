@@ -81,6 +81,7 @@ export function seedDatabase() {
     businessName: "Meena Handicrafts",
     location: "Kutch, Gujarat, India",
     bio: "Third-generation embroidery artisans preserving traditional Kutch craft.",
+    craftFocus: "Traditional Kutch Embroidery",
     verificationStatus: "verified",
     trustStatus: "export_ready",
     successfulShipments: 124,
@@ -100,6 +101,7 @@ export function seedDatabase() {
     businessName: "Kumar Woodcraft Studio",
     location: "Saharanpur, Uttar Pradesh, India",
     bio: "Hand-carved wooden decor and furniture accents.",
+    craftFocus: "Traditional Saharanpur Woodcraft",
     verificationStatus: "verified",
     trustStatus: "export_ready",
     successfulShipments: 47,
@@ -119,6 +121,7 @@ export function seedDatabase() {
     businessName: "Devi Handloom Textiles",
     location: "Kanchipuram, Tamil Nadu, India",
     bio: "Handwoven silk and cotton textiles from Kanchipuram weavers.",
+    craftFocus: "Handloom Weaving & Silversmithing",
     verificationStatus: "verified",
     trustStatus: "export_ready",
     successfulShipments: 89,
@@ -145,6 +148,7 @@ export function seedDatabase() {
       category: "Handicrafts",
       description:
         "Traditional hand-embroidered bag made by artisans in Kutch, Gujarat, using mirror work and vibrant thread patterns passed down through generations.",
+      material: "Cotton base fabric, mirror work, hand thread embroidery",
       aiListing: {
         title: "Handcrafted Kutch Embroidery Bag",
         description:
@@ -165,6 +169,9 @@ export function seedDatabase() {
           "Durable cotton base fabric",
           "Supports rural artisan livelihoods",
         ],
+        craftStory:
+          "Kutch embroidery is a centuries-old textile art from Gujarat, passed down through generations of artisan families. Each bag is hand-stitched with mirror work and vibrant thread patterns unique to the region. (Demo/seeded craft story.)",
+        material: "Cotton base fabric, mirror work, hand thread embroidery",
         generatedAt: "2026-02-10T00:00:00.000Z",
         source: "mock",
       },
@@ -184,6 +191,7 @@ export function seedDatabase() {
       category: "Home Decor",
       description:
         "Set of three hand-carved rosewood elephant figurines, traditionally crafted in Saharanpur, symbolizing strength and good luck.",
+      material: "Genuine rosewood, natural polish finish",
       aiListing: {
         title: "Hand-Carved Rosewood Elephant Figurine Set (Set of 3)",
         description:
@@ -204,6 +212,9 @@ export function seedDatabase() {
           "Natural polish finish",
           "Traditional Saharanpur craftsmanship",
         ],
+        craftStory:
+          "Saharanpur has been a centre for fine woodcraft for generations. Each elephant is carved by hand and finished with a natural polish by artisans trained in this traditional craft. (Demo/seeded craft story.)",
+        material: "Genuine rosewood, natural polish finish",
         generatedAt: "2026-02-08T00:00:00.000Z",
         source: "mock",
       },
@@ -223,6 +234,7 @@ export function seedDatabase() {
       category: "Textiles",
       description:
         "Pure silk handloom saree woven in Kanchipuram with traditional gold zari border, a heritage textile of South India.",
+      material: "100% pure mulberry silk, gold zari border",
       aiListing: {
         title: "Kanchipuram Handloom Pure Silk Saree with Zari Border",
         description:
@@ -243,6 +255,9 @@ export function seedDatabase() {
           "Traditional temple motif design",
           "Certified handloom product",
         ],
+        craftStory:
+          "Kanchipuram has been a centre of silk weaving for centuries. Master weavers hand-weave each saree with a traditional gold zari border and temple motifs unique to this South Indian heritage craft. (Demo/seeded craft story.)",
+        material: "100% pure mulberry silk, gold zari border",
         generatedAt: "2026-02-05T00:00:00.000Z",
         source: "mock",
       },
@@ -262,6 +277,7 @@ export function seedDatabase() {
       category: "Home Decor",
       description:
         "Hand-painted blue pottery vase from Jaipur, made using traditional quartz-based ceramic techniques and cobalt blue dyes.",
+      material: "Quartz-based ceramic, cobalt blue dye, hand-painted",
       aiListing: {
         title: "Handcrafted Jaipur Blue Pottery Decorative Vase",
         description:
@@ -282,6 +298,9 @@ export function seedDatabase() {
           "Lightweight quartz-ceramic body",
           "Unique statement decor piece",
         ],
+        craftStory:
+          "Blue pottery is a distinctive Rajasthani craft using a quartz-based ceramic body rather than clay. Each vase is hand-painted with cobalt blue motifs by Jaipur artisans trained in this traditional technique. (Demo/seeded craft story.)",
+        material: "Quartz-based ceramic, cobalt blue dye, hand-painted",
         generatedAt: "2026-02-03T00:00:00.000Z",
         source: "mock",
       },
@@ -301,6 +320,7 @@ export function seedDatabase() {
       category: "Jewellery",
       description:
         "Traditional oxidised silver jhumka earrings with intricate filigree work, handcrafted by South Indian silversmiths.",
+      material: "Oxidised silver, hand filigree work",
       aiListing: {
         title: "Handcrafted Oxidised Silver Jhumka Earrings",
         description:
@@ -321,6 +341,9 @@ export function seedDatabase() {
           "Lightweight comfortable fit",
           "Traditional South Indian design",
         ],
+        craftStory:
+          "South Indian silversmiths have practiced filigree jhumka-making for generations. Each pair is hand-finished with an oxidised silver coating for a traditional antique look. (Demo/seeded craft story.)",
+        material: "Oxidised silver, hand filigree work",
         generatedAt: "2026-02-01T00:00:00.000Z",
         source: "mock",
       },

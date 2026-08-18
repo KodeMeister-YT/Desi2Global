@@ -99,12 +99,34 @@ export default function DnkSelectionPage() {
     <DashboardLayout variant="seller">
       <SectionHeading title="DNK Selection" subtitle={`Order ${id}`} />
 
-      <Card className="p-4 mb-6 bg-slate-50 border-slate-200">
-        <p className="text-xs font-mono text-slate-500 text-center">
-          Our Platform &rarr; DNK Integration Layer &rarr; Official DNK / Government
-          APIs &rarr; ICEGATE / ICES / PFMS / EDPMS
-        </p>
-        <p className="text-xs text-slate-400 text-center mt-1">
+      <Card className="p-5 mb-6 bg-slate-50 border-slate-200">
+        <div className="flex items-center justify-center mb-3">
+          <Badge tone="amber" className="text-xs px-3 py-1">
+            SIMULATION &mdash; NOT A LIVE GOVERNMENT CONNECTION
+          </Badge>
+        </div>
+        <div className="flex flex-col items-center gap-1.5 text-xs font-mono text-slate-500 text-center">
+          <p>DESI2GLOBAL Marketplace</p>
+          <p className="text-slate-300">&darr;</p>
+          <p>Export Engine</p>
+          <p className="text-slate-300">&darr;</p>
+          <p>Integration / API Layer</p>
+          <p className="text-slate-300">&darr;</p>
+          <div className="border-2 border-dashed border-amber-300 bg-amber-50 rounded-lg px-4 py-2.5 my-1">
+            <p className="text-amber-800 font-semibold">SIMULATED DNK INTEGRATION</p>
+            <p className="text-amber-700 text-[11px] mt-0.5">
+              Prototype / Demo only &mdash; no live government API used
+            </p>
+          </div>
+          <p className="text-slate-300">&darr;</p>
+          <p>Future Authorized Integration</p>
+          <p className="text-slate-300">&darr;</p>
+          <p>ICEGATE / ICES / PFMS / EDPMS</p>
+          <p className="text-slate-400 text-[10px] normal-case font-sans">
+            (not implemented in this prototype)
+          </p>
+        </div>
+        <p className="text-xs text-slate-400 text-center mt-3">
           This prototype simulates the DNK Integration Layer only. No real
           government systems are contacted.
         </p>
@@ -189,18 +211,20 @@ export default function DnkSelectionPage() {
           </div>
           <dl className="grid sm:grid-cols-2 gap-4 text-sm">
             <div>
-              <dt className="text-slate-400">PBE Number</dt>
-              <dd className="text-ink-950 font-medium font-mono">{shipment.pbeNumber}</dd>
+              <dt className="text-slate-400">Selected DNK</dt>
+              <dd className="text-ink-950 font-medium">{shipment.dnkLocation}</dd>
             </div>
             <div>
               <dt className="text-slate-400">Status</dt>
-              <dd className="text-ink-950 font-medium capitalize">
-                {shipment.shipmentStatus.replace("_", " ")}
-              </dd>
+              <dd className="text-ink-950 font-medium">DNK-enabled (simulated)</dd>
             </div>
             <div>
-              <dt className="text-slate-400">DNK</dt>
-              <dd className="text-ink-950 font-medium">{shipment.dnkLocation}</dd>
+              <dt className="text-slate-400">Shipment ID</dt>
+              <dd className="text-ink-950 font-medium font-mono">{shipment.id}</dd>
+            </div>
+            <div>
+              <dt className="text-slate-400">PBE Number</dt>
+              <dd className="text-ink-950 font-medium font-mono">{shipment.pbeNumber}</dd>
             </div>
             <div>
               <dt className="text-slate-400">Customs</dt>
@@ -209,13 +233,17 @@ export default function DnkSelectionPage() {
               </dd>
             </div>
             <div>
-              <dt className="text-slate-400">Shipment ID</dt>
-              <dd className="text-ink-950 font-medium font-mono">{shipment.id}</dd>
+              <dt className="text-slate-400">Integration</dt>
+              <dd className="text-ink-950 font-medium">Prototype / Simulated</dd>
             </div>
           </dl>
 
+          <p className="text-xs text-slate-400 mt-4">
+            Ready for future authorized DNK/API integration.
+          </p>
+
           <Button
-            className="mt-6"
+            className="mt-4"
             onClick={() => navigate(`/seller/shipments/${shipment.id}`)}
           >
             View Tracking Timeline

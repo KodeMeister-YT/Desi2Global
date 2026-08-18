@@ -118,12 +118,16 @@ export default function SellerOrderDetail() {
               <dd className="text-ink-950 font-medium">{formatINR(order.totalAmount)}</dd>
             </div>
             <div>
-              <dt className="text-slate-400">Your earnings</dt>
+              <dt className="text-slate-400">Seller earnings</dt>
               <dd className="text-brand-700 font-semibold">
                 {formatINR(order.sellerEarnings)}
               </dd>
             </div>
           </dl>
+          <p className="text-[11px] text-slate-400 mt-3">
+            Transparent pricing &mdash; no hidden marketplace commission in
+            this prototype.
+          </p>
         </Card>
 
         <Card className="p-6">

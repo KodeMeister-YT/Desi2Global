@@ -193,7 +193,7 @@ export default function Checkout() {
                 <dd className="text-ink-950">{formatINR(productPrice)}</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-slate-500">Estimated shipping</dt>
+                <dt className="text-slate-500">International shipping</dt>
                 <dd className="text-ink-950">{formatINR(shippingEstimate)}</dd>
               </div>
               <div className="flex justify-between">
@@ -201,10 +201,15 @@ export default function Checkout() {
                 <dd className="text-ink-950">{formatINR(platformFee)}</dd>
               </div>
               <div className="flex justify-between pt-2 border-t border-slate-100 font-semibold">
-                <dt className="text-ink-950">Estimated total</dt>
+                <dt className="text-ink-950">Total</dt>
                 <dd className="text-ink-950">{formatINR(totalEstimate)}</dd>
               </div>
             </dl>
+
+            <p className="text-[11px] text-slate-400 mt-3">
+              Transparent pricing &mdash; no hidden marketplace commission in
+              this prototype.
+            </p>
 
             <div className="mt-4 pt-4 border-t border-slate-100 text-xs text-slate-500 space-y-1">
               <p className="font-medium text-slate-600">Seller earnings</p>

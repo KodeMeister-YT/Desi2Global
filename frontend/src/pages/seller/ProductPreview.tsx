@@ -139,6 +139,16 @@ export default function ProductPreview() {
             </div>
           )}
 
+          {listing?.craftStory && (
+            <div className="mt-5 pt-5 border-t border-slate-100">
+              <p className="text-xs text-slate-400 uppercase mb-1.5">Craft Story</p>
+              <p className="text-sm text-slate-600">{listing.craftStory}</p>
+              {listing.material && (
+                <p className="text-xs text-slate-400 mt-2">Material: {listing.material}</p>
+              )}
+            </div>
+          )}
+
           <div className="flex gap-3 mt-6">
             <Button
               variant="outline"

@@ -23,6 +23,7 @@ interface FormState {
   name: string;
   category: string;
   description: string;
+  material: string;
   price: string;
   weight: string;
   length: string;
@@ -36,6 +37,7 @@ const initialState: FormState = {
   name: "",
   category: CATEGORIES[0],
   description: "",
+  material: "",
   price: "",
   weight: "",
   length: "",
@@ -72,6 +74,7 @@ export default function AddProduct() {
         name: form.name,
         category: form.category,
         description: form.description,
+        material: form.material || undefined,
         price: Number(form.price),
         weight: Number(form.weight) || 0,
         dimensions: {
@@ -145,9 +148,28 @@ export default function AddProduct() {
               value={form.description}
               onChange={update("description")}
               rows={3}
-              placeholder="e.g. \u0939\u093e\u0925\u0947 \u092c\u0928\u093e\u0908 \u0915\u091a\u094d\u091b\u0940 \u092d\u0930\u0924\u0915\u093e\u0930\u0940 \u0915\u0940 \u092c\u0947\u0917"
+              placeholder="e.g. હાથે બનાવેલી કચ્છી ભરતકામની બેગ"
               className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
+            <p className="text-xs text-slate-400 mt-1">
+              You can write this in your own language &mdash; the AI Listing
+              Assistant can translate it in the next step.
+            </p>
+          </div>
+
+          <div>
+            <label className="text-sm font-medium text-ink-950">
+              Material / technique (optional)
+            </label>
+            <input
+              value={form.material}
+              onChange={update("material")}
+              placeholder="e.g. Cotton, mirror work, hand thread embroidery"
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
+            <p className="text-xs text-slate-400 mt-1">
+              Helps the AI describe the craft accurately to international buyers.
+            </p>
           </div>
 
           <div className="grid grid-cols-3 gap-4">

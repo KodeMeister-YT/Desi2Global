@@ -40,23 +40,27 @@ export function createInitialReadiness(order: Order): ExportReadiness {
     {
       id: `${order.id}-action-invoice`,
       label: "Commercial invoice",
-      description:
-        "Confirm the declared value and HS code for this shipment so a commercial invoice can be generated.",
+      description: "This order still needs a commercial invoice.",
+      whyItMatters:
+        "A commercial invoice tells customs officials what's inside the package and its value, so it can pass through international checkpoints without delay.",
       category: "documentation",
       complete: false,
     },
     {
       id: `${order.id}-action-destination`,
       label: "Destination information",
-      description: `Confirm delivery requirements for shipping to ${order.destinationCountry} (address format, customs declaration category).`,
+      description: `Delivery details for ${order.destinationCountry} still need to be confirmed.`,
+      whyItMatters:
+        "Every destination country has its own address format and delivery rules. Confirming this now avoids the shipment getting stuck once it leaves India.",
       category: "destinationRequirements",
       complete: false,
     },
     {
       id: `${order.id}-action-packaging`,
       label: "Packaging & weight confirmation",
-      description:
-        "Confirm final packed weight and dimensions for accurate shipping cost and customs declaration.",
+      description: "The final packed weight and size still need to be confirmed.",
+      whyItMatters:
+        "Shipping cost and the customs declaration are both based on the actual packed weight and dimensions, not just the product's listed weight.",
       category: "shippingInfo",
       complete: false,
     },

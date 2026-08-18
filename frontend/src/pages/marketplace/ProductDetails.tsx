@@ -118,11 +118,27 @@ export default function ProductDetails() {
               Buy Now
             </Button>
 
+            {(listing?.craftStory || product.material || listing?.material) && (
+              <Card className="p-5 mt-6">
+                <h3 className="text-sm font-semibold text-ink-950 uppercase tracking-wide mb-2">
+                  Craft Story
+                </h3>
+                {listing?.craftStory && (
+                  <p className="text-sm text-slate-600">{listing.craftStory}</p>
+                )}
+                {(product.material || listing?.material) && (
+                  <p className="text-xs text-slate-400 mt-3">
+                    Material: {listing?.material ?? product.material}
+                  </p>
+                )}
+              </Card>
+            )}
+
             {seller && (
               <Card className="p-5 mt-6 border-brand-200 bg-brand-50/30">
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="text-sm font-semibold text-ink-950 uppercase tracking-wide">
-                    Seller Trust
+                    Why you can trust this seller
                   </h3>
                   <Link
                     to={`/seller-profile/${seller.id}`}
@@ -162,6 +178,44 @@ export default function ProductDetails() {
                 </p>
               </Card>
             )}
+
+            <Card className="p-5 mt-6">
+              <h3 className="text-sm font-semibold text-ink-950 uppercase tracking-wide mb-3">
+                Before you buy
+              </h3>
+              <dl className="space-y-3 text-sm">
+                <div>
+                  <dt className="text-slate-500">Is this seller legitimate?</dt>
+                  <dd className="text-ink-950 font-medium">
+                    {"\u2192"} Identity verified
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-slate-500">Is this product really from India?</dt>
+                  <dd className="text-ink-950 font-medium">
+                    {"\u2192"} Product origin declared
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-slate-500">
+                    Will this order enter an export workflow?
+                  </dt>
+                  <dd className="text-ink-950 font-medium">{"\u2192"} DNK-enabled export</dd>
+                </div>
+                <div>
+                  <dt className="text-slate-500">Can I track it?</dt>
+                  <dd className="text-ink-950 font-medium">
+                    {"\u2192"} International tracking available
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-slate-500">Who handles the export journey?</dt>
+                  <dd className="text-ink-950 font-medium">
+                    {"\u2192"} DNK / India Post export workflow (simulated in this prototype)
+                  </dd>
+                </div>
+              </dl>
+            </Card>
           </div>
         </div>
       </div>

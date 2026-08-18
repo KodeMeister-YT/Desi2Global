@@ -29,6 +29,7 @@ export interface SellerProfile {
   businessName: string;
   location: string;
   bio?: string;
+  craftFocus?: string;
   verificationStatus: VerificationStatus;
   trustStatus: "not_ready" | "export_ready";
   successfulShipments: number;
@@ -52,6 +53,8 @@ export interface AIListingContent {
   keywords: string[];
   suggestedCategory: string;
   highlights: string[];
+  craftStory: string;
+  material?: string;
   generatedAt: string;
   source: "llm" | "mock";
 }
@@ -62,6 +65,7 @@ export interface Product {
   name: string;
   category: string;
   description: string;
+  material?: string;
   aiListing?: AIListingContent;
   price: number;
   weight: number;
@@ -112,6 +116,7 @@ export interface ExportReadinessAction {
   id: string;
   label: string;
   description: string;
+  whyItMatters: string;
   category: "documentation" | "destinationRequirements" | "shippingInfo";
   complete: boolean;
 }

@@ -51,6 +51,7 @@ export interface CreateProductInput {
   name: string;
   category: string;
   description: string;
+  material?: string;
   price: number;
   weight: number;
   dimensions?: { length: number; width: number; height: number };
@@ -65,10 +66,22 @@ export const productApi = {
   getById: (id: string) => api.get<{ product: Product }>(`/products/${id}`),
   create: (input: CreateProductInput) =>
     api.post<{ product: Product }>("/products", input),
+  update: (
+    productId: string,
+    updates: Partial<
+      Pick<Product, "name" | "category" | "description" | "material" | "origin" | "price" | "weight" | "quantity">
+    >
+  ) => api.patch<{ product: Product }>(`/products/${productId}`, updates),
   generateAIListing: (productId: string) =>
     api.post<{ product: Product }>(`/products/${productId}/ai-listing`),
   updateAIListing: (productId: string, updates: Partial<AIListingContent>) =>
     api.patch<{ product: Product }>(`/products/${productId}/ai-listing`, updates),
+  improveDescription: (productId: string) =>
+    api.post<{ product: Product }>(`/products/${productId}/ai-listing/improve`),
+  translate: (productId: string, text: string) =>
+    api.post<{ original: string; translation: string }>(`/products/${productId}/translate`, {
+      text,
+    }),
   publish: (productId: string) =>
     api.post<{ product: Product }>(`/products/${productId}/publish`),
 };
